@@ -304,8 +304,9 @@
 .cc-page .mdetail {margin-top:.7rem;min-height:2.6em;font-size:.86rem;color:var(--muted);border-top:1px solid var(--border);padding-top:.6rem}
 .cc-page .mdetail b {color:var(--text)}
 @media (max-width:700px) {
-    .cc-page .row {grid-template-columns:70px 1fr auto;gap:.3rem .8rem}
+    .cc-page .row {grid-template-columns:62px minmax(0,1fr) auto;gap:.3rem .8rem}
     .cc-page .row .n {grid-column:2 / 4;grid-row:2;white-space:normal}
+    .cc-page .row .tag {white-space:normal;text-align:left}
     .cc-page .phase-head {margin:0}
 }
 @media (prefers-reduced-motion: reduce) {
