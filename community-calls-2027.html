@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community calls 2027 | Nobodies Collective Association</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="community-calls-2027.css">
+</head>
+<body>
+    <div id="shared-header"></div>
+    <script src="header.js"></script>
+
+    <div class="cc-page">
+
+<header class="cc-hero">
+  <div class="col">
+    <span class="kicker">Community calls</span>
+    <h1>Community calls 2027</h1>
+    <p class="meta">🕗 <a href="https://meet.google.com/ers-prkd-rzt">Thursdays at 8:00 PM (Madrid time)</a> &nbsp;&nbsp; 🗓️ Starting 3 December, 2026</p>
+  </div>
+</header>
+
+<main>
+<section class="col intro">
+  <h2>Find the calls that are for you</h2>
+  <p>From December, each Thursday of the month has its own theme. <b>You’ll know what to expect each week</b>, and teams can plan to bring their news to the call where it fits best. Anything that can’t wait can still come up on any call. The dates are set for the whole year, with weeks off planned in advance: holidays, on-site weeks, August and ALM week.</p>
+</section>
+
+<section class="col">
+  <div class="themes-block">
+    <div class="themes-top">
+      <h2>Five themes, by week of the month</h2>
+    </div>
+    <div class="bubbles l3" id="bubbles"></div>
+  </div>
+</section>
+
+<section class="col" id="talk">
+  <div class="talk-block t1" id="talkBlock">
+  <h2>How we talk on the calls</h2>
+  <div class="talk-cols">
+  <div>
+  <h3 class="talk-h">Principles</h3>
+  <div class="cc-principles">
+    <div class="pr"><span class="em" aria-hidden="true">🧘</span><b>Autonomy</b><span>Need a break? Take it, no permission needed.</span></div>
+    <div class="pr"><span class="em" aria-hidden="true">🎯</span><b>Speak with intention</b><span>Know what you want to say before you raise your hand.</span></div>
+    <div class="pr"><span class="em" aria-hidden="true">☝️</span><b>One point per person</b><span>One point per turn. Got more? Raise your hand again.</span></div>
+    <div class="pr"><span class="em" aria-hidden="true">💬</span><b>Speak for yourself</b><span>“I think” rather than “the community thinks”.</span></div>
+    <div class="pr"><span class="em" aria-hidden="true">🤝</span><b>For, not against</b><span>Argue for your view rather than against someone else’s.</span></div>
+  </div>
+  </div>
+  <div>
+  <h3 class="talk-h">Signals in Google Meet</h3>
+  <div class="signals">
+    <div class="sg"><span class="key">✋ Raise hand</span><span>Use Meet’s raise-hand button to join the speaking queue.</span></div>
+    <div class="sg"><span class="key">👏</span><span>Agreement.</span></div>
+    <div class="sg"><span class="key">C</span><span>In the chat: a quick clarifying question. <b>C+</b> to offer one.</span></div>
+    <div class="sg"><span class="key">later</span><span>In the chat: this is taking lots of time for a few people, let’s park it.</span></div>
+    <div class="sg"><span class="key">me</span><span>In the chat: a gentle reminder to speak for yourself.</span></div>
+    <div class="sg"><span class="key">📷 off</span><span>Camera off or leave to step out. No explanation needed.</span></div>
+    <div class="sg sos"><span class="key">🆘 SOS</span><span>In the chat: something needs to stop. The host pauses the conversation straight away.</span></div>
+  </div>
+  </div>
+  </div>
+  </div>
+</section>
+
+<section class="col" id="host">
+  <div class="invite v-brown" id="invite">
+    <div>
+      <h2>Host a call 🙋</h2>
+      <p>All calls need a host to guide them. You don’t need to be an expert or know everything that’s going on. Hosting means welcoming people, keeping time and making sure everyone gets a turn. Pick a date with a theme you care about and we’ll help you prepare.</p>
+    </div>
+    <div class="actions">
+      <button class="cc-btn primary" id="openHost" type="button">Pick a date to host</button>
+      <button class="cc-btn outline" id="guideBtn" aria-expanded="false" aria-controls="guide">Facilitation guide</button>
+    </div>
+  </div>
+  <div class="guide" id="guide" hidden>
+    <h3>Facilitation guide for community calls</h3>
+    <p>Adapted from our <a href="https://docs.google.com/document/d/1Abj_Dj85bqkN4Zz7NhWJvLTxFLQhL4-zUewilsemXw0">Facilitator Guidelines for Working Sessions</a>, used at the ALM.</p>
+    <h3 class="talk-h">Roles</h3>
+    <div class="roles">
+      <div class="pr"><span class="em" aria-hidden="true">🎙️</span><b>Host</b><span>Opens the call, introduces the theme, keeps the speaking queue.</span></div>
+      <div class="pr"><span class="em" aria-hidden="true">⏱️</span><b>Timekeeper</b><span>Tracks time against the agenda and flags when a topic runs over.</span></div>
+      <div class="pr"><span class="em" aria-hidden="true">👀</span><b>Chat keeper</b><span>Watches the chat and raised hands, and passes on signals to the host.</span></div>
+      <div class="pr"><span class="em" aria-hidden="true">📝</span><b>Notes</b><span>Gemini takes them by default. Anything sensitive can be left out or kept general.</span></div>
+    </div>
+    <h3 class="talk-h">Your checklist</h3>
+    <div class="steps">
+      <div class="step"><h4>Before the call</h4><ul class="ticks">
+        <li>Check the theme for your date</li>
+        <li>Ask teams in Discord what they want to bring</li>
+        <!-- TODO: Discord community calls channel URL from Daniela -->
+        <li>Share a short agenda on <a href="#DISCORD_CHANNEL_TODO" id="discordLink">the channel</a></li>
+      </ul></div>
+      <div class="step"><h4>During the call</h4><ul class="ticks">
+        <li>Welcome newcomers</li>
+        <li>Let everyone know Gemini is taking notes</li>
+        <li>Theme first, then announcements</li>
+        <li>Close on time</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="col" id="year">
+  <h2>The year</h2>
+  <div class="viewbar">
+    <div class="seg" role="tablist" aria-label="Choose a view">
+      <button role="tab" id="tabList" aria-selected="true" aria-controls="listView">List</button>
+      <button role="tab" id="tabCal" aria-selected="false" aria-controls="calView">Calendar</button>
+    </div>
+    <a class="pastlink" href="transparency.html#community-calls">Past calls and notes</a>
+  </div>
+  <div class="legend" id="legend"></div>
+  <div id="listView" role="tabpanel" aria-labelledby="tabList"></div>
+  <div id="calView" role="tabpanel" aria-labelledby="tabCal" hidden>
+    <div class="calkey"><span><i class="k ons"></i>On-site</span><span><i class="k alm"></i>ALM</span><span><i class="k hol"></i>Other burns</span><span>Hover or tap a day for details</span></div>
+    <p class="tbc">Other burns with 2027 dates still to be confirmed: Crème Brûlée, Where the Sheep Sleep, Midburn and Kiez Burn.</p>
+    <div class="months" id="months"></div>
+  </div>
+</section>
+</main>
+
+<div class="cc-foot"><div class="col">Event dates (7 to 13 June 2027) are subject to permits.</div></div>
+
+<dialog id="hostDlg" aria-labelledby="hdTitle">
+  <div class="hd">
+    <div class="hd-top"><h2 id="hdTitle">Host a call 🙋</h2><button type="button" class="hd-x" id="hdClose" aria-label="Close">×</button></div>
+    <ol class="hd-steps" id="hdSteps"><li data-s="1"><span>1</span>Pick a date</li><li data-s="2"><span>2</span>Your details</li><li data-s="3"><span>3</span>Done</li></ol>
+    <div class="hd-body" id="hdBody"></div>
+    <p class="hd-mock">Mockup: sign-ups aren’t saved yet.</p>
+  </div>
+</dialog>
+    </div>
+
+    <div id="shared-footer"></div>
+    <script src="footer.js"></script>
+
+    <script src="script.js"></script>
+    <script src="community-calls-data.js"></script>
+    <script src="community-calls-2027.js"></script>
+</body>
+</html>

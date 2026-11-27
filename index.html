@@ -135,21 +135,29 @@
 
         <section class="event event--calls" id="planning">
             <div class="container">
-                <div class="planning-calls anim anim-fade-up">
-                    <h3>Community Calls</h3>
-                    <p>Community calls are back! Weekly calls to coordinate Elsewhere &mdash; everyone is welcome, especially orga leads and those shaping the event. Every Thursday at 8:00&nbsp;PM (Madrid time) on <a href="https://meet.google.com/ers-prkd-rzt" target="_blank" rel="noopener noreferrer">Google Meet</a>.</p>
-                    <div class="call-cards" id="call-cards-auto">
+                <div class="ccb-box anim anim-fade-up" id="community-calls-box">
+                    <h2 class="ccb-heading">Community Calls</h2>
+                    <p class="ccb-intro">Every Thursday at 8:00&nbsp;PM (Madrid time) on <a href="https://meet.google.com/ers-prkd-rzt" target="_blank" rel="noopener noreferrer">Google Meet</a>, each with its own theme. Everyone is welcome.</p>
+                    <div class="ccb-mrow">
+                        <div class="ccb-month" id="ccb-month" aria-live="polite"></div>
+                        <div class="ccb-nav">
+                            <button type="button" id="ccb-prev" aria-label="Previous month">&lsaquo;</button>
+                            <button type="button" id="ccb-next" aria-label="Next month">&rsaquo;</button>
+                        </div>
+                    </div>
+                    <div class="ccb-list" id="ccb-calls">
                         <noscript>
-                            <div class="call-card">
-                                <div class="call-details">
-                                    <strong>Community Call</strong>
-                                    <span>Every Thursday, 8:00 PM (Madrid time)</span>
-                                    <div class="call-links">
-                                        <a href="https://meet.google.com/ers-prkd-rzt" target="_blank" rel="noopener noreferrer" class="btn-link">Join Call</a>
-                                    </div>
+                            <div class="ccb-call">
+                                <div class="ccb-body">
+                                    <div class="ccb-tl"><span class="ccb-name">Community Call</span><span class="ccb-when">Every Thursday, 8:00 PM (Madrid time)</span></div>
+                                    <div class="ccb-links"><a href="https://meet.google.com/ers-prkd-rzt" target="_blank" rel="noopener noreferrer">Join call</a></div>
                                 </div>
                             </div>
                         </noscript>
+                    </div>
+                    <div class="ccb-foot">
+                        <a class="ccb-btn" href="community-calls-2027.html">See all calls and themes</a>
+                        <a class="ccb-past" href="transparency.html#community-calls">Past calls and notes &rarr;</a>
                     </div>
                 </div>
             </div>
@@ -709,6 +717,7 @@
     <script src="updates-data.js"></script>
     <script src="updates-render.js"></script>
     -->
+    <script src="community-calls-data.js"></script>
     <script src="community-calls.js"></script>
     <script src="script.js"></script>
 </body>

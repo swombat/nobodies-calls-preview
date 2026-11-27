@@ -1716,6 +1716,7 @@
         var search = document.getElementById('meeting-search');
         var count = document.getElementById('meeting-filter-count');
         var current = 'all', currentSub = null;
+        var groupButtons = {};
         function button(label, n, active, onClick) {
             var b = document.createElement('button');
             b.type = 'button'; b.className = 'meeting-filter-btn' + (active ? ' active' : '');
@@ -1745,8 +1746,20 @@
                 box.querySelectorAll('.meeting-filter-btn').forEach(function (x) { x.classList.toggle('active', x === b); });
                 drawSub(); apply();
             });
+            groupButtons[g[0]] = b;
             box.appendChild(b);
         });
+        // Deep link: transparency.html#community-calls (or ?filter=community) pre-selects a group.
+        var aliases = { 'community-calls': 'community', 'community': 'community', 'board': 'board', 'wg': 'wg', 'working-groups': 'wg', 'coordinators': 'coordinators', 'departments': 'departments' };
+        function filterFromUrl() {
+            var h = decodeURIComponent(location.hash.replace(/^#/, '')).toLowerCase();
+            var q = (new URLSearchParams(location.search).get('filter') || '').toLowerCase();
+            return aliases[h] || aliases[q] || null;
+        }
+        function applyUrlFilter() {
+            var key = filterFromUrl();
+            if (key && groupButtons[key]) groupButtons[key].click();
+        }
         function apply() {
             var q = search.value.trim().toLowerCase();
             var shown = 0;
@@ -1764,6 +1777,8 @@
             count.textContent = (current === 'all' && !q) ? '' : shown + ' of ' + cards.length + ' meetings';
         }
         drawSub();
+        applyUrlFilter();
+        window.addEventListener('hashchange', applyUrlFilter);
         search.addEventListener('input', apply);
     })();
     </script>

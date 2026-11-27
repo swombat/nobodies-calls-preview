@@ -11,6 +11,13 @@ var USEFUL_LINKS_CATEGORIES = [
                 accent: '#c2703e'
             },
             {
+                icon: 'volunteer',
+                title: 'Community Calls',
+                description: 'Thursday calls at 20:00 Madrid: themes, agendas, and how to host one.',
+                url: 'community-calls-2027.html',
+                accent: '#7A8B6A'
+            },
+            {
                 icon: 'ticket',
                 title: '2026 Archive',
                 description: 'The 2026 edition has finished. Ticket sales and applications are closed; explore its historical information.',
