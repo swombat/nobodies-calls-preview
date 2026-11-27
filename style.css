@@ -1983,7 +1983,27 @@ h4 { font-size: 1.15rem; }
 .ccb-btn:hover { color: #fff; }
 .ccb-past { color: var(--color-text-muted); font-weight: 600; font-size: 0.92rem; }
 @media (max-width: 600px) {
-    .ccb-box { padding: 1.6rem; }
+    /* phones: the slim vertical list (Daniela's m-list) */
+    .ccb-box { padding: 1.4rem 1.1rem; }
+    .ccb-heading { font-size: 1.4rem; }
+    .ccb-intro { font-size: 0.92rem; margin-bottom: 1.1rem; }
+    .ccb-list { gap: 0.45rem; }
+    .ccb-call { padding: 0.7rem 0.8rem; gap: 0.75rem; }
+    .ccb-date { width: 42px; height: 48px; border-radius: 8px; }
+    .ccb-date b { font-size: 1.1rem; }
+    .ccb-date span { font-size: 0.58rem; }
+    .ccb-call.off .ccb-date { height: 40px; }
+    .ccb-body { display: grid; gap: 0.35rem; justify-content: stretch; }
+    .ccb-tl { gap: 0.4rem; }
+    .ccb-name { font-size: 0.95rem; }
+    .ccb-pill { font-size: 0.75rem; }
+    .ccb-when { font-size: 0.8rem; }
+    .ccb-acts { flex-direction: column; align-items: flex-start; gap: 0.45rem; }
+    .ccb-links { gap: 0.2rem 0.8rem; }
+    .ccb-links a { font-size: 0.8rem; }
+    .ccb-dm { display: none; }
+    .ccb-foot { flex-direction: column; align-items: stretch; text-align: center; }
+    .ccb-btn { text-align: center; }
 }
 
 /* Activity Log */

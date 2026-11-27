@@ -55,7 +55,7 @@
         if (!off) {
             acts = '<div class="ccb-links">' +
                     '<a href="' + CC_MEET + '" target="_blank" rel="noopener noreferrer">Join call</a>' +
-                    '<a href="' + PAGE + '#' + c.d + '">See the agenda</a>' +
+                    '<a href="' + PAGE + '#' + c.d + '">See<span class="ccb-dm"> the</span> agenda</a>' +
                     '<a href="' + calendarUrl(c) + '" target="_blank" rel="noopener noreferrer">Add to calendar</a>' +
                 '</div>';
             // Only calls without a host offer "Host this call" (there is no host data yet, so all do).

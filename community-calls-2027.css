@@ -129,6 +129,12 @@
 .cc-page .hd-date:hover, .cc-page .hd-date:focus-visible {border-color:#3B2F24;background:var(--bg-alt)}
 .cc-page .hd-date b {font-weight:600}
 .cc-page .hd-date small {color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc-page .hd-list.one .hd-date .tag {display:none}
+.cc-page .hd-list.one .hd-date {grid-template-columns:5.2rem 1fr}
+.cc-page .hd-msg {background:var(--bg-alt);border-radius:12px;padding:.9rem 1rem;font-size:.92rem;margin:0 0 1rem;border-left:4px solid #5865F2}
+#toast {position:fixed;left:50%;bottom:calc(1.2rem + env(safe-area-inset-bottom,0px));transform:translate(-50%,150%);background:#2C2418;color:#fff;border-radius:14px;padding:.8rem 1.1rem;font-family:Inter,sans-serif;font-size:.88rem;max-width:min(92vw,480px);box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .25s;z-index:1000}
+#toast.show {transform:translate(-50%,0)}
+@media (prefers-reduced-motion: reduce) { #toast {transition:none} }
 .cc-page .hd-pick {background:var(--bg-alt);border-radius:14px;padding:1rem 1.1rem;margin-bottom:1rem}
 .cc-page .hd-pick b {display:block;font-size:1rem}
 .cc-page .hd-pick .tag {margin:.4rem 0}
@@ -162,7 +168,7 @@
 .cc-page .cc-principles .pr b {margin-top:0}
 .cc-page .pr {background:var(--surface);border-radius:16px;padding:1rem;display:flex;flex-direction:column;gap:.3rem}
 .cc-page .pr .em {font-size:1.6rem;line-height:1}
-.cc-page .pr b {font-size:.92rem;margin-top:.3rem}
+.cc-page .pr b {font-size:.92rem;margin-top:.3rem;line-height:1.25}
 .cc-page .pr span:last-child {font-size:.84rem;color:var(--muted);line-height:1.45}
 .cc-page .signals {display:grid;gap:.6rem}
 .cc-page .sg {background:var(--surface);border-radius:12px;padding:.7rem .9rem;display:flex;gap:.8rem;align-items:center;font-size:.87rem;color:var(--muted)}
@@ -189,9 +195,17 @@
 /* layout 3: emoji above the title */
 .cc-page .talk-block.t3 .cc-principles .pr {display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.2rem}
 .cc-page .talk-block.t3 .cc-principles .pr .em {font-size:1.3rem;margin-bottom:.1rem}
-@media (max-width:820px) {
+@media (max-width:700px) {
     .cc-page .talk-block.t1 .cc-principles {grid-template-columns:repeat(2,1fr)}
-    .cc-page .talk-block.t1 .signals {grid-template-columns:1fr}
+    .cc-page .talk-block.t1 .cc-principles .pr:last-child {grid-column:1 / -1}
+    /* signals as tiles, like the principles: pill on top, text underneath */
+    .cc-page .talk-block.t1 .signals {grid-template-columns:repeat(2,1fr)}
+    .cc-page .sg {display:flex;flex-direction:column;align-items:flex-start;gap:.5rem;padding:1rem;border-radius:16px}
+    .cc-page .sg .key {min-width:0}
+    .cc-page .talk-block.t1 .sg.sos {grid-column:1 / -1;justify-content:start;text-align:left;align-items:flex-start}
+    /* wild card: text full width, button underneath */
+    .cc-page .bubbles.l3 .bubble:last-child {flex-direction:column;align-items:flex-start}
+    .cc-page .wildbtn {margin-left:0}
 }
 .cc-page .invite {background:var(--sage-bg);border-radius:12px;padding:2rem 2.5rem;border-left:4px solid var(--sage);display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center}
 .cc-page .invite h2 {margin-bottom:.6rem}
@@ -275,6 +289,8 @@
 .cc-page .hostbtn:hover {background:var(--accent);color:#fff}
 .cc-page .almbtn {text-decoration:none;border-color:var(--post-ink);color:var(--post-ink);display:inline-block}
 .cc-page .almbtn:hover {background:var(--post-ink);color:#fff}
+.cc-page .row {padding-left:.7rem;padding-right:.7rem;border-radius:10px}
+.cc-page .row:focus-visible {outline-offset:1px}
 .cc-page .hosted {font-size:.78rem;font-weight:600;color:var(--muted);white-space:nowrap}
 /* calendar */
 .cc-page .months {display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1rem;margin-top:1.5rem}
@@ -304,9 +320,21 @@
 .cc-page .mdetail {margin-top:.7rem;min-height:2.6em;font-size:.86rem;color:var(--muted);border-top:1px solid var(--border);padding-top:.6rem}
 .cc-page .mdetail b {color:var(--text)}
 @media (max-width:700px) {
-    .cc-page .row {grid-template-columns:62px minmax(0,1fr) auto;gap:.3rem .8rem}
-    .cc-page .row .n {grid-column:2 / 4;grid-row:2;white-space:normal}
-    .cc-page .row .tag {white-space:normal;text-align:left}
+    /* phone list: date, theme and host on top, then the note */
+    .cc-page .row {grid-template-columns:auto 1fr auto;gap:.4rem .55rem;padding-top:.75rem;padding-bottom:.75rem}
+    .cc-page .row > :nth-child(1) {grid-column:1;grid-row:1;align-self:center;font-size:.86rem}
+    .cc-page .row > :nth-child(2) {grid-column:2;grid-row:1;align-self:center;min-width:0}
+    .cc-page .row > :nth-child(3) {grid-column:1 / -1;grid-row:2;white-space:normal}
+    .cc-page .row > :nth-child(4) {grid-column:3;grid-row:1;justify-self:end;align-self:center}
+    .cc-page .row .tag {font-size:.72rem;padding:.12rem .6rem;white-space:normal;line-height:1.3;text-align:left}
+    .cc-page .row .n:empty {display:none}
+    .cc-page .hostbtn {font-size:.74rem;padding:.22rem .7rem}
+    /* sign-up dates: note on its own line underneath */
+    .cc-page .hd-date {grid-template-columns:auto 1fr;row-gap:.2rem}
+    .cc-page .hd-date small {grid-column:1 / -1;white-space:normal;overflow:visible;line-height:1.4}
+    .cc-page .cc-hero .meta span {display:block}
+    .cc-page .cc-hero .meta span.sep {display:none}
+    .cc-page .cc-hero .meta span + span {margin-top:.2rem}
     .cc-page .phase-head {margin:0}
 }
 @media (prefers-reduced-motion: reduce) {
@@ -320,3 +348,4 @@
 .cc-page #hostDlg { margin: auto; }
 .cc-page .cc-foot { margin-top: 4rem; padding: 2rem 0 3rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .9rem; }
 
+.cc-page p {text-wrap:pretty}

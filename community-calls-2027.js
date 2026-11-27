@@ -185,8 +185,8 @@ function step1(){
     return;
   }
   const list = openCalls().filter(c => hdFilter==="all" || c.t===hdFilter);
-  const label = hdFilter==="all" ? "any theme" : T[hdFilter].name;
-  let html = `<button type="button" class="hd-backlink" id="hdTheme">← Change theme</button><p class="hd-q">These are the open sessions for ${label}</p><div class="hd-list">`;
+  const label = hdFilter==="all" ? "any theme" : `<span class="tag" style="--b:var(--${hdFilter}-bg);--i:var(--${hdFilter}-ink);font-size:.95rem;vertical-align:.08em">${T[hdFilter].name}</span>`;
+  let html = `<button type="button" class="hd-backlink" id="hdTheme">← Change theme</button><p class="hd-q">These are the open sessions for ${label}</p><div class="hd-list${hdFilter==="all" ? "" : " one"}">`;
   let lastM = "";
   list.forEach(c=>{
     const m = c.date.toLocaleDateString("en-GB",{month:"long",year:"numeric"});
@@ -199,33 +199,37 @@ function step1(){
   document.getElementById("hdTheme").onclick = ()=>{ hdFilter = null; step1(); };
   hdBody.querySelectorAll(".hd-date").forEach(b=>b.onclick=()=>{ hdPick = byIso[b.dataset.d]; step2(); });
 }
+const DISCORD = "https://discord.com/channels/1462886445583962245/1489332173919227976";
+const hostMsg = c => `Hey! 🙋 I’d like to host the community call on ${long(c.date)} (${T[c.t].name}).`;
+function toast(html){
+  let t = document.getElementById("toast");
+  if(!t){ t = document.createElement("div"); t.id="toast"; t.setAttribute("role","status"); document.body.appendChild(t); }
+  t.innerHTML = html; t.classList.add("show");
+  clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove("show"), 6000);
+}
+async function copyAndGo(c){
+  const msg = hostMsg(c); let ok = false;
+  try { await navigator.clipboard.writeText(msg); ok = true; } catch(e) {}
+  window.open(DISCORD, "_blank", "noopener");
+  toast(ok ? "Message copied. Paste it in the Discord channel 🙌" : `Copy this into the Discord channel:<br><b>${msg}</b>`);
+}
 function step2(){
   setStep(2);
   const c = hdPick;
   hdBody.innerHTML = `<div class="hd-pick"><b>${long(c.date)}</b><span class="tag" style="--b:var(--${c.t}-bg);--i:var(--${c.t}-ink)">${T[c.t].name}</span><div>${c.n||"Agenda to be shared"}</div></div>
-    <div class="hd-field"><label for="hdName">Your name</label><input id="hdName" autocomplete="nickname" placeholder="Playa name is fine"></div>
-    <div class="hd-field"><label for="hdContact">How can we reach you?</label><input id="hdContact" placeholder="Discord handle or email"><small>Only the community calls team sees this, to confirm with you.</small></div>
-    <label class="hd-check"><input type="checkbox" id="hdBuddy"> It’s my first time hosting, I’d like someone to help me prepare</label>`+(c.t==="wild" ? `
-    <div class="hd-field"><label for="hdIdea">Do you have a proposal for this call?</label><input id="hdIdea" placeholder="A social, a presentation, news from another burn, an open invite…"><small>Optional. We’ll shape the session together.</small></div>` : "")+`
-    <p class="hd-err" id="hdErr" hidden>Add your name and a way to reach you.</p>
-    <div class="hd-actions"><button type="button" class="cc-btn outline" id="hdBack">Back</button><button type="button" class="cc-btn primary" id="hdGo">Sign me up</button></div>`;
+    <p class="hd-intro">Sign-ups happen in our Discord community calls channel. We’ll copy this message for you, just paste it there:</p>
+    <div class="hd-msg" id="hdMsg">${hostMsg(c)}</div>
+    <div class="hd-actions"><button type="button" class="cc-btn outline" id="hdBack">Back</button><button type="button" class="cc-btn primary" id="hdDiscord">Copy and open Discord</button></div>`;
   document.getElementById("hdBack").onclick = ()=>{ if(hdFilter===null) hdFilter = c.t; step1(); };
-  document.getElementById("hdGo").onclick = ()=>{
-    const name = document.getElementById("hdName").value.trim(), contact = document.getElementById("hdContact").value.trim();
-    if(!name || !contact){ const er=document.getElementById("hdErr"); er.textContent="Add your name and a way to reach you."; er.hidden = false; return; }
-    if(!validContact(contact)){ const er=document.getElementById("hdErr"); er.textContent=CONTACT_MSG; er.hidden = false; return; }
-    taken[c.d] = name; markTaken(c.d, name); step3(name, document.getElementById("hdBuddy").checked);
-  };
-  setTimeout(()=>document.getElementById("hdName").focus(), 50);
+  document.getElementById("hdDiscord").onclick = ()=>{ copyAndGo(c); step3(); };
 }
-function step3(name, buddy){
+function step3(){
   setStep(3);
   const c = hdPick;
-  hdBody.innerHTML = `<div class="hd-done"><div class="big">🎉</div><h3>Thanks, ${esc(name)}!</h3>
-    <p>You’re down to host <b>${long(c.date)}</b>, ${T[c.t].name}.</p>
-    <p>The community calls team will confirm with you${buddy ? ", and pair you with someone to help you prepare" : ""}.</p>
-    <div class="hd-actions"><button type="button" class="cc-btn outline" id="hdGuide">Read the facilitation guide</button><button type="button" class="cc-btn primary" id="hdMore">Pick another date</button></div></div>`;
-  document.getElementById("hdMore").onclick = ()=>{ hdPick=null; step1(); };
+  hdBody.innerHTML = `<div class="hd-done"><div class="big">🎉</div><h3>Almost there!</h3>
+    <p>Paste the message in the Discord channel to put your name down for <b>${long(c.date)}</b>, ${T[c.t].name}.</p>
+    <p>The community calls team will confirm with you there.</p>
+    <div class="hd-actions"><button type="button" class="cc-btn outline" id="hdGuide">Read the facilitation guide</button><a class="cc-btn primary" href="${DISCORD}" target="_blank" rel="noopener">Open Discord again</a></div></div>`;
   document.getElementById("hdGuide").onclick = ()=>{ dlg.close(); gd.hidden=false; gb.setAttribute("aria-expanded","true"); gd.scrollIntoView({behavior:"smooth"}); };
 }
 function markTaken(d, name){
@@ -264,7 +268,7 @@ function openIdea(){
 document.getElementById("openHost").onclick = ()=>openHost();
 document.getElementById("hdClose").onclick = ()=>dlg.close();
 dlg.addEventListener("click", e=>{ if(e.target===dlg) dlg.close(); });
-document.getElementById("listView").addEventListener("click", e=>{ const b = e.target.closest(".hostbtn[data-d]"); if(b) openHost(b.dataset.d); });
+document.getElementById("listView").addEventListener("click", e=>{ const b = e.target.closest(".hostbtn[data-d]"); if(b) copyAndGo(byIso[b.dataset.d]); });
 const wildBubble = [...document.querySelectorAll("#bubbles .bubble")].pop();
 if(wildBubble){ const wb = document.createElement("button"); wb.type="button"; wb.className="wildbtn"; wb.textContent="Propose an idea"; wb.onclick=()=>openIdea(); wildBubble.appendChild(wb); }
 
