@@ -38,10 +38,10 @@
     function calendarUrl(c) {
         var ymd = c.d.replace(/-/g, '');
         return 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
-            '&text=' + encodeURIComponent('Elsewhere Community Call: ' + CC_THEMES[c.t].name) +
+            '&text=' + encodeURIComponent('NCA Community Call - ' + CC_THEMES[c.t].name) +
             '&dates=' + ymd + 'T' + pad(CALL_HOUR) + '0000/' + ymd + 'T213000' +
             '&ctz=Europe%2FMadrid' +
-            '&details=' + encodeURIComponent('Community call for Elsewhere. Every Thursday at 8:00 PM (Madrid time).\n\nGoogle Meet: ' + CC_MEET) +
+            '&details=' + encodeURIComponent('Theme, agenda and how to host: https://nobodies.team/community-calls-2027.html#' + c.d + '\n\nGoogle Meet: ' + CC_MEET) +
             '&location=' + encodeURIComponent('Google Meet');
     }
 
